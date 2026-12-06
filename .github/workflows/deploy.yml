@@ -1,0 +1,36 @@
+name: Deploy to Cloudflare Pages
+
+# The Cloudflare Pages project "max-lu-site" is a Direct Upload project: it is not
+# connected to this repo, so this workflow uploads the built site on every push to main.
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN (Account > Cloudflare Pages > Edit)
+# and CLOUDFLARE_ACCOUNT_ID.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@v4
+
+      # The built site sits at the repo root. Leave out repo tooling that shouldn't be served.
+      - name: Collect site files
+        run: rsync -a --exclude .git --exclude .github --exclude .claude --exclude .gitignore ./ "$RUNNER_TEMP/site/"
+
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy ${{ runner.temp }}/site --project-name=max-lu-site --branch=main --commit-hash=${{ github.sha }}
