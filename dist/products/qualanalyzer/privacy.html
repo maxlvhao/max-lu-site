@@ -1,0 +1,129 @@
+<!doctype html>
+<!-- max-lu.com/products/qualanalyzer/privacy
+     Built 6 December 2026 by build.py from content/products/qualanalyzer/privacy.html.
+     The same words as plain text: privacy.md. A guide for language models: /llms.txt. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LLM QualAnalyzer privacy policy · Max Lu</title>
+<meta name="description" content="How the LLM QualAnalyzer Chrome extension handles your data. It has no servers, collects nothing, and keeps your data in your browser and your own Google Workspace.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="canonical" href="https://max-lu.com/products/qualanalyzer/privacy">
+<link rel="alternate" type="text/markdown" href="privacy.md" title="Plain text">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Max Lu">
+<meta property="og:title" content="LLM QualAnalyzer privacy policy · Max Lu">
+<meta property="og:description" content="How the LLM QualAnalyzer Chrome extension handles your data. It has no servers, collects nothing, and keeps your data in your browser and your own Google Workspace.">
+<meta property="og:url" content="https://max-lu.com/products/qualanalyzer/privacy">
+<meta property="og:image" content="https://max-lu.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Max Lu, PhD Candidate, Harvard Graduate School of Education. I study how people learn about the world, and when AI can be trusted to judge human work. I also build tools for both. max-lu.com">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="page" id="plain">
+  <nav class="rail" aria-label="Site">
+    <a class="nm" href="/">Max <span class="mid" aria-hidden="true"></span>Lu</a>
+    <a href="/research.html">Research</a>
+    <a href="/publications.html">Publications</a>
+    <a href="/teaching.html">Teaching</a>
+    <a href="/conversations.html">Conversations</a>
+    <a href="/experience.html">Experience</a>
+    <a href="/tools.html" class="cur" aria-current="page"><span class="mk" aria-hidden="true"></span>Tools</a>
+    <a href="/about.html">About</a>
+    <a href="/cv.html">CV</a>
+    <div class="ext"><a href="https://scholar.google.com/citations?user=5JCRPDkAAAAJ">Google Scholar</a><a href="https://github.com/maxlvhao">GitHub</a><a href="https://www.linkedin.com/in/maxhaolu/">LinkedIn</a></div>
+    <button class="theme" id="themebtn" type="button">Dark mode</button>
+  </nav>
+  <main data-record="Max Lu · https://max-lu.com/products/qualanalyzer/privacy · Updated 6 December 2026">
+    <p class="fmt" hidden><a href="#">Formatted</a></p>
+    <!-- page text: content/products/qualanalyzer/privacy.html -->
+    <div class="ttl"><a href="/products/qualanalyzer/index.html">LLM QualAnalyzer</a></div>
+    <h1 class="pagetitle">Privacy policy</h1>
+    <p class="note">Last updated: March 31, 2026</p>
+    <div class="prose">
+      <p>LLM QualAnalyzer is a free, open-source Chrome extension built for academic researchers. This privacy policy explains how the extension handles your data.</p>
+    </div>
+
+    <h2>The short version</h2>
+    <div class="prose">
+      <p>LLM QualAnalyzer does not collect, store, or transmit your data to any server we operate. We have no servers. All your data stays in your browser and your own Google Workspace.</p>
+    </div>
+
+    <h2>What data the extension accesses</h2>
+    <div class="prose">
+      <h3>Google account information</h3>
+      <p>When you sign in with Google, the extension receives your name, email address, and profile picture through Google OAuth. This information is used only to display your account in the extension and to authenticate API calls to Google on your behalf. It is stored locally in your browser’s Chrome storage and is never sent anywhere else.</p>
+      <h3>Google Workspace data</h3>
+      <p>The extension accesses your Google Docs (read-only) and Google Sheets (read and write) through Google’s official APIs, using the permissions you grant during sign-in. This access is used solely to read your research data from Docs, write analysis results to Sheets, and support DOCX file conversion through Google Drive. The extension does not access any files you have not explicitly opened or selected.</p>
+      <h3>LLM API keys</h3>
+      <p>You provide your own API keys for third-party LLM services (such as OpenAI, Anthropic, or OpenRouter). These keys are stored locally in your browser’s Chrome storage. They are sent only to the respective API provider when you run an analysis job, and to no one else.</p>
+      <h3>Analysis prompts and results</h3>
+      <p>The prompts you create and the analysis results you receive are stored locally in your browser. When you run a job, your prompt and the selected data are sent to the LLM provider you chose (e.g., OpenAI, Anthropic, or OpenRouter) for processing. The results are written back to your Google Sheet. No prompts or results are sent to us or any other party.</p>
+    </div>
+
+    <h2>What data we collect</h2>
+    <div class="prose">
+      <p>None. We do not operate any servers, databases, or analytics services. We do not collect usage data, telemetry, crash reports, or any other information about how you use the extension.</p>
+    </div>
+
+    <h2>Third-party services</h2>
+    <div class="prose">
+      <p>The extension communicates with the following third-party services, but only when you initiate an action:</p>
+      <ul>
+        <li><strong>Google APIs</strong> (docs.googleapis.com, sheets.googleapis.com, www.googleapis.com) — to access your Google Workspace data using your Google account credentials</li>
+        <li><strong>OpenAI API</strong> (api.openai.com) — to process analysis jobs, only when you provide an OpenAI API key and run a job</li>
+        <li><strong>Anthropic API</strong> (api.anthropic.com) — to process analysis jobs, only when you provide an Anthropic API key and run a job</li>
+        <li><strong>OpenRouter API</strong> (openrouter.ai) — to process analysis jobs through OpenRouter’s model routing service, only when you provide an OpenRouter API key and run a job</li>
+        <li><strong>Local Ollama</strong> (localhost:11434) — to process analysis jobs using locally-running models, only when you configure and use this option</li>
+      </ul>
+      <p>Each of these services has its own privacy policy. We encourage you to review them.</p>
+    </div>
+
+    <h2>Data storage and retention</h2>
+    <div class="prose">
+      <p>All extension data (settings, API keys, job history, prompts) is stored locally in your browser using Chrome’s built-in storage API. This data persists until you either clear it through the extension’s settings or uninstall the extension, at which point Chrome removes all associated data.</p>
+    </div>
+
+    <h2>Data sharing</h2>
+    <div class="prose">
+      <p>We do not share, sell, rent, or trade any user data with anyone. We cannot, because we do not have access to it.</p>
+    </div>
+
+    <h2>Children’s privacy</h2>
+    <div class="prose">
+      <p>This extension is designed for academic researchers and is not directed at children under 13.</p>
+    </div>
+
+    <h2>Changes to this policy</h2>
+    <div class="prose">
+      <p>If we update this privacy policy, we will update the “Last updated” date at the top. Since the extension is open source, all changes are visible in the public repository.</p>
+    </div>
+
+    <h2 id="contact">Contact</h2>
+    <div class="prose">
+      <p>If you have questions about this privacy policy, you can reach the developer at <a href="mailto:maxlvhao@gmail.com">maxlvhao@gmail.com</a>.</p>
+    </div>
+
+    <h2>Open source</h2>
+    <div class="prose">
+      <p>LLM QualAnalyzer is open-source software. You can review the complete source code at <a href="https://github.com/maxlvhao/llm_qual_analyzer">github.com/maxlvhao/llm_qual_analyzer</a> to verify the claims made in this privacy policy.</p>
+    </div>
+    <a class="more" href="/products/qualanalyzer/index.html">Back to LLM QualAnalyzer</a>
+    <!-- end of page text -->
+    <footer><span>© 2026 Max Lu</span><a href="/ai-use.html">How I use AI</a><a href="/about.html#contact">Contact</a><a class="to-plain" href="#plain">Plain text</a><a class="to-fmt" href="#">Formatted</a><a class="to-md" href="privacy.md">privacy.md</a><span class="upd">Last updated <time datetime="2026-12-06">6 December 2026</time></span></footer>
+  </main>
+</div>
+<script>(function(){var b=document.getElementById("themebtn");if(!b)return;var d=document.documentElement,P={light:"#fbfbf9",dark:"#161615"};function cur(){var t=d.getAttribute("data-theme");if(t)return t;return matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}function sync(){var c=cur();b.textContent=c==="dark"?"Light mode":"Dark mode";if(d.getAttribute("data-theme"))document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=P[c]})}function load(){try{var s=localStorage.getItem("theme");if(s)d.setAttribute("data-theme",s)}catch(e){}sync()}load();addEventListener("pageshow",function(e){if(e.persisted)load()});b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";function go(){d.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}sync()}if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(go);else go()})})();</script>
+</body>
+</html>

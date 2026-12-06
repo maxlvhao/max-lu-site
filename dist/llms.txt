@@ -1,0 +1,65 @@
+# Max Lu
+
+> I study how people learn about the world, and when AI can be trusted to judge human work. I also build tools for both.
+
+Max Lu is a PhD candidate at the Harvard Graduate School of Education.
+He studies how people learn about the world, and when AI can be trusted
+to judge human work.
+
+Each link under Pages goes to the plain-text copy of a page on
+max-lu.com. A copy has the same words and links as its page, and both
+are built from the same source file.
+
+Updated 6 December 2026.
+
+## Pages
+
+- [Home](https://max-lu.com/index.md): Max Lu is a PhD candidate at the
+  Harvard Graduate School of Education. He studies how people learn
+  about the world, and when AI can be trusted to judge human work.
+- [Research](https://max-lu.com/research.md): Max Lu studies how people
+  learn about the world from news, communities and AI, and when AI
+  ratings of human work can be trusted.
+- [Publications](https://max-lu.com/publications.md): Papers,
+  presentations, preprints and public writing by Max Lu, a PhD candidate
+  at the Harvard Graduate School of Education, on AI raters, learning
+  and the news.
+- [Teaching](https://max-lu.com/teaching.md): Max Lu teaches about AI at
+  Harvard, including his own HGSE module on LLMs and agentic AI for
+  social science research, and helped create Harvard Business School’s
+  first MBA course on generative AI.
+- [Conversations](https://max-lu.com/conversations.md): Public
+  conversations with Max Lu: Human Learning, Machine Intelligence, the
+  Harvard Graduate School of Education’s speaker series on AI and
+  learning; Dialogues on Asian Universities, which he co-founded; and
+  panels on AI, news and education.
+- [Experience](https://max-lu.com/experience.md): Max Lu’s research
+  positions at Harvard, his work on AI at the Harvard Graduate School of
+  Education, his advising and his earlier work at Reuters, Bloomberg
+  Media and the Los Angeles Times.
+- [Tools](https://max-lu.com/tools.md): Free tools Max Lu has built for
+  research, teaching and reading: QualAnalyzer, CoursePolicy.ai and
+  Color Glide.
+- [About](https://max-lu.com/about.md): Max Lu trained as an engineer at
+  the University of Toronto, worked in newsrooms and is now a PhD
+  candidate at the Harvard Graduate School of Education.
+- [CV](https://max-lu.com/cv.md): Curriculum vitae of Max Lu, PhD
+  candidate at the Harvard Graduate School of Education.
+- [How I use AI](https://max-lu.com/ai-use.md): Max Lu’s statement on
+  how he uses generative AI in his research, writing and communication.
+- [LLM QualAnalyzer](https://max-lu.com/products/qualanalyzer/index.md):
+  LLM QualAnalyzer is a free, open-source Chrome extension that helps
+  academic researchers run LLM-powered qualitative coding directly
+  inside Google Sheets.
+- [LLM QualAnalyzer privacy
+  policy](https://max-lu.com/products/qualanalyzer/privacy.md): How the
+  LLM QualAnalyzer Chrome extension handles your data. It has no
+  servers, collects nothing, and keeps your data in your browser and
+  your own Google Workspace.
+
+## Optional
+
+- [CV (PDF)](https://max-lu.com/assets/cv.pdf)
+- [Google Scholar](https://scholar.google.com/citations?user=5JCRPDkAAAAJ)
+- [GitHub](https://github.com/maxlvhao)
+- [LinkedIn](https://www.linkedin.com/in/maxhaolu/)

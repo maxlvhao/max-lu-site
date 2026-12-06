@@ -1,0 +1,38 @@
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+/about.md
+  Content-Type: text/plain; charset=utf-8
+  Link: <https://max-lu.com/about>; rel="canonical"
+/ai-use.md
+  Content-Type: text/plain; charset=utf-8
+  Link: <https://max-lu.com/ai-use>; rel="canonical"
+/conversations.md
+  Content-Type: text/plain; charset=utf-8
+  Link: <https://max-lu.com/conversations>; rel="canonical"
+/cv.md
+  Content-Type: text/plain; charset=utf-8
+  Link: <https://max-lu.com/cv>; rel="canonical"
+/experience.md
+  Content-Type: text/plain; charset=utf-8
+  Link: <https://max-lu.com/experience>; rel="canonical"
+/index.md
+  Content-Type: text/plain; charset=utf-8
+  Link: <https://max-lu.com/>; rel="canonical"
+/products/qualanalyzer/index.md
+  Content-Type: text/plain; charset=utf-8
+  Link: <https://max-lu.com/products/qualanalyzer/>; rel="canonical"
+/products/qualanalyzer/privacy.md
+  Content-Type: text/plain; charset=utf-8
+  Link: <https://max-lu.com/products/qualanalyzer/privacy>; rel="canonical"
+/publications.md
+  Content-Type: text/plain; charset=utf-8
+  Link: <https://max-lu.com/publications>; rel="canonical"
+/research.md
+  Content-Type: text/plain; charset=utf-8
+  Link: <https://max-lu.com/research>; rel="canonical"
+/teaching.md
+  Content-Type: text/plain; charset=utf-8
+  Link: <https://max-lu.com/teaching>; rel="canonical"
+/tools.md
+  Content-Type: text/plain; charset=utf-8
+  Link: <https://max-lu.com/tools>; rel="canonical"

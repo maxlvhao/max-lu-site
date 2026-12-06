@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- max-lu.com/products/qualanalyzer/
+     Built 6 December 2026 by build.py from content/products/qualanalyzer/index.html.
+     The same words as plain text: index.md. A guide for language models: /llms.txt. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LLM QualAnalyzer · Max Lu</title>
+<meta name="description" content="LLM QualAnalyzer is a free, open-source Chrome extension that helps academic researchers run LLM-powered qualitative coding directly inside Google Sheets.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="canonical" href="https://max-lu.com/products/qualanalyzer/">
+<link rel="alternate" type="text/markdown" href="index.md" title="Plain text">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Max Lu">
+<meta property="og:title" content="LLM QualAnalyzer · Max Lu">
+<meta property="og:description" content="LLM QualAnalyzer is a free, open-source Chrome extension that helps academic researchers run LLM-powered qualitative coding directly inside Google Sheets.">
+<meta property="og:url" content="https://max-lu.com/products/qualanalyzer/">
+<meta property="og:image" content="https://max-lu.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Max Lu, PhD Candidate, Harvard Graduate School of Education. I study how people learn about the world, and when AI can be trusted to judge human work. I also build tools for both. max-lu.com">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="page" id="plain">
+  <nav class="rail" aria-label="Site">
+    <a class="nm" href="/">Max <span class="mid" aria-hidden="true"></span>Lu</a>
+    <a href="/research.html">Research</a>
+    <a href="/publications.html">Publications</a>
+    <a href="/teaching.html">Teaching</a>
+    <a href="/conversations.html">Conversations</a>
+    <a href="/experience.html">Experience</a>
+    <a href="/tools.html" class="cur" aria-current="page"><span class="mk" aria-hidden="true"></span>Tools</a>
+    <a href="/about.html">About</a>
+    <a href="/cv.html">CV</a>
+    <div class="ext"><a href="https://scholar.google.com/citations?user=5JCRPDkAAAAJ">Google Scholar</a><a href="https://github.com/maxlvhao">GitHub</a><a href="https://www.linkedin.com/in/maxhaolu/">LinkedIn</a></div>
+    <button class="theme" id="themebtn" type="button">Dark mode</button>
+  </nav>
+  <main data-record="Max Lu · https://max-lu.com/products/qualanalyzer/ · Updated 6 December 2026">
+    <p class="fmt" hidden><a href="#">Formatted</a></p>
+    <!-- page text: content/products/qualanalyzer/index.html -->
+    <img class="appicon" src="/products/qualanalyzer/logo/icon128.png" width="56" height="56" alt="LLM QualAnalyzer icon">
+    <h1 class="pagetitle">LLM QualAnalyzer</h1>
+    <p class="lede">A free, open-source Chrome extension that brings LLM-powered qualitative coding into Google Sheets, built for academic researchers.</p>
+    <p class="actions"><a class="more" href="https://chromewebstore.google.com/detail/llm-qualanalyzer/ndadgbdohohicninakmhdnllknkbjggj">Install from the Chrome Web Store</a> <a class="more" href="https://github.com/maxlvhao/llm_qual_analyzer">View source on GitHub</a></p>
+
+    <h2>What it does</h2>
+    <div class="prose">
+      <p>LLM QualAnalyzer lets researchers apply large language models to qualitative data (interview transcripts, open-ended survey responses, field notes) without leaving their existing workflow. You write your coding prompt once, point the extension at a Google Sheet of data, and it codes each row using the LLM provider of your choice.</p>
+      <p>It is designed for the realities of academic qualitative work: reproducibility, transparent prompts, full control over which model is used, and no third-party servers handling your data.</p>
+      <p>Ryan Ellegood, Rony Rodríguez-Ramírez, Sophie Blumert and I describe its design in <a href="https://arxiv.org/abs/2604.03820">Affording process auditability with QualAnalyzer</a> (arXiv, 2026).</p>
+    </div>
+
+    <h2>How it works</h2>
+    <div class="prose">
+      <ol>
+        <li>Sign in with your Google account so the extension can read your Docs and read/write your Sheets.</li>
+        <li>Provide your own API key for OpenAI, Anthropic, OpenRouter, or run a local model through Ollama.</li>
+        <li>Define your coding prompt and pick the column of data to analyze.</li>
+        <li>Run the job. Results are written back to your Google Sheet, alongside the original data.</li>
+      </ol>
+    </div>
+
+    <h2>Privacy</h2>
+    <div class="prose">
+      <p>The extension does not send your data to any server operated by us. We have no servers. Your prompts, results, and API keys stay in your browser and your own Google Workspace. LLM requests go directly from your browser to the provider you configured.</p>
+      <p>Read the full <a href="/products/qualanalyzer/privacy.html">privacy policy</a>.</p>
+    </div>
+
+    <h2>Open source</h2>
+    <div class="prose">
+      <p>The complete source code is published at <a href="https://github.com/maxlvhao/llm_qual_analyzer">github.com/maxlvhao/llm_qual_analyzer</a>. Issues and pull requests are welcome.</p>
+    </div>
+
+    <h2>Contact</h2>
+    <div class="prose">
+      <p>Questions, bug reports, or feature requests: <a href="mailto:maxlvhao@gmail.com">maxlvhao@gmail.com</a> or open an issue on GitHub.</p>
+    </div>
+    <!-- end of page text -->
+    <footer><span>© 2026 Max Lu</span><a href="/ai-use.html">How I use AI</a><a href="/about.html#contact">Contact</a><a class="to-plain" href="#plain">Plain text</a><a class="to-fmt" href="#">Formatted</a><a class="to-md" href="index.md">index.md</a><span class="upd">Last updated <time datetime="2026-12-06">6 December 2026</time></span></footer>
+  </main>
+</div>
+<script>(function(){var b=document.getElementById("themebtn");if(!b)return;var d=document.documentElement,P={light:"#fbfbf9",dark:"#161615"};function cur(){var t=d.getAttribute("data-theme");if(t)return t;return matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}function sync(){var c=cur();b.textContent=c==="dark"?"Light mode":"Dark mode";if(d.getAttribute("data-theme"))document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=P[c]})}function load(){try{var s=localStorage.getItem("theme");if(s)d.setAttribute("data-theme",s)}catch(e){}sync()}load();addEventListener("pageshow",function(e){if(e.persisted)load()});b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";function go(){d.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}sync()}if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(go);else go()})})();</script>
+</body>
+</html>

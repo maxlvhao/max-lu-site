@@ -4,3 +4,6 @@ node_modules/
 .idea/
 *.log
 .wrangler/
+__pycache__/
+preview/
+qa/

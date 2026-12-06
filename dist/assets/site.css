@@ -1,0 +1,283 @@
+/* max-lu.com
+   Layout A1 "the index": a sticky left rail with the name and menu, and one reading column (~640px).
+   Type: Source Serif 4 for prose, Inter for UI. Accent: crimson, used sparingly. Every colour is a token.
+
+   The frame has one idea: each page is also a plain record of itself. The same words can be read
+   in place as plain text (#plain), printed, or fetched as <slug>.md. Every copy writes out its links
+   and carries the date its text last changed, and none adds anything for one kind of reader. */
+:root{
+  --paper:#fbfbf9; --ink:#1d1d1b; --soft:#5f5e59; --faint:#74736d; --rule:#ebeae5; --accent:#8a2432; --chip:#f0efea;
+  --sel:#ecdcdc; --tap:rgba(138,36,50,.12);
+  --serif:"Source Serif 4",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  /* Color Glide's two-line tile: ink to crimson on one line, back on the next (see Tools, below) */
+  --glide:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' preserveAspectRatio='none'><linearGradient id='g'><stop stop-color='%231d1d1b'/><stop offset='1' stop-color='%238a2432'/></linearGradient><rect width='2' height='1' fill='url(%23g)'/><rect y='1' width='2' height='1' fill='url(%23g)' transform='matrix(-1 0 0 1 2 0)'/></svg>");
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#161615; --ink:#e9e7e1; --soft:#b0aea7; --faint:#86847e; --rule:#2b2a27; --accent:#d9808b; --chip:#222220;
+  --sel:#4d3436; --tap:rgba(217,128,139,.18);
+  --glide:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' preserveAspectRatio='none'><linearGradient id='g'><stop stop-color='%23e9e7e1'/><stop offset='1' stop-color='%23d9808b'/></linearGradient><rect width='2' height='1' fill='url(%23g)'/><rect y='1' width='2' height='1' fill='url(%23g)' transform='matrix(-1 0 0 1 2 0)'/></svg>");
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#161615; --ink:#e9e7e1; --soft:#b0aea7; --faint:#86847e; --rule:#2b2a27; --accent:#d9808b; --chip:#222220;
+  --sel:#4d3436; --tap:rgba(217,128,139,.18);
+  --glide:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' preserveAspectRatio='none'><linearGradient id='g'><stop stop-color='%23e9e7e1'/><stop offset='1' stop-color='%23d9808b'/></linearGradient><rect width='2' height='1' fill='url(%23g)'/><rect y='1' width='2' height='1' fill='url(%23g)' transform='matrix(-1 0 0 1 2 0)'/></svg>");
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);margin:0;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+a,button{-webkit-tap-highlight-color:var(--tap)}
+::selection{background:var(--sel);color:var(--ink)}
+[id]{scroll-margin-top:28px}
+img{max-width:100%;height:auto}
+
+.page{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:200px minmax(0,1fr);gap:72px;padding-block:72px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:640px;min-width:0}
+
+/* ---- Rail ---- */
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 72px);align-self:start;font-family:var(--sans);font-size:14px;display:flex;flex-direction:column;gap:10px}
+.rail a{color:var(--soft);text-decoration:none;align-self:flex-start}
+.rail a:hover,.rail a.cur{color:var(--ink)}
+.rail .nm{font-family:var(--serif);font-size:24px;font-weight:450;color:var(--ink);margin-bottom:16px;letter-spacing:-.005em}
+/* "Max Lu" opens to "Max Hao Lu" on hover or keyboard focus. Hao is in his publication records:
+   Hao Lu on his thesis and patent, and the H in M. H. Lu. It is drawn here, not written in the page,
+   so the link text stays "Max Lu". */
+.rail .nm .mid{display:inline-block;vertical-align:top;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;font-style:italic;font-weight:400;color:var(--soft);transition:max-width .3s ease,opacity .15s ease}
+.rail .nm .mid::before{content:"Hao\a0" / ""}
+.rail .nm:focus-visible .mid{max-width:2.2em;opacity:1;transition:max-width .5s cubic-bezier(.2,.7,.2,1) .12s,opacity .35s ease .12s}
+@media (hover:hover){.rail .nm:hover .mid{max-width:2.2em;opacity:1;transition:max-width .5s cubic-bezier(.2,.7,.2,1) .12s,opacity .35s ease .12s}}
+/* Current page: a crimson dot. It is a real element, so moving between pages can slide it. */
+.rail .mk{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin:0 9px 0 -14px;vertical-align:middle;view-transition-name:mark}
+.rail .ext{margin-top:22px;font-size:12.5px;display:flex;flex-direction:column;gap:6px}
+.rail .ext a{color:var(--faint)}
+.rail .theme{align-self:flex-start;margin-top:14px;font:500 12px var(--sans);color:var(--faint);background:none;border:0;padding:0;cursor:pointer;text-align:left}
+
+/* ---- Home ---- */
+.ttl{font-family:var(--sans);font-size:13.5px;color:var(--soft);margin:2px 0 14px}
+h1.hero{font-size:clamp(27px,3.1vw,35px);line-height:1.24;font-weight:380;letter-spacing:-.012em;margin:0 0 30px;text-wrap:balance}
+
+/* ---- Inner pages ---- */
+h1.pagetitle{font-size:clamp(30px,3.4vw,38px);line-height:1.15;font-weight:400;letter-spacing:-.015em;margin:0 0 18px;text-wrap:balance}
+.lede{font-size:19px;color:var(--soft);margin:0 0 8px;text-wrap:pretty}
+.prose p,p.prose{margin:0 0 16px;text-wrap:pretty}
+.prose em,.lede em,.intro em{color:var(--ink)}
+.intro{color:var(--soft);margin:0 0 8px;text-wrap:pretty}
+h2{font-family:var(--sans);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:600;margin:52px 0 6px}
+h3{font-size:22px;font-weight:450;line-height:1.3;margin:44px 0 10px;letter-spacing:-.005em}
+h3 + .prose, h3 + p{margin-top:0}
+h2.strand{font-family:inherit;font-size:22px;font-weight:450;line-height:1.3;margin:44px 0 10px;letter-spacing:-.005em;text-transform:none;color:var(--ink)}
+h2.strand + .prose,h2.strand + p{margin-top:0}
+h2 + .prose,h2 + p,h2 + .intro{margin-top:14px}
+.lede + .prose,.lede + .intro{margin-top:22px}
+.lede + ul.list,.lede + .list{margin-top:28px}
+
+/* Dated list: <ul class="list"><li><span class="y">2026</span><span><a>Title</a><span class="meta">…</span></span></li></ul> */
+ul.list{list-style:none;padding:0;margin:0}
+ul.list li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--rule);line-height:1.38}
+ul.list li:last-child{border-bottom:1px solid var(--rule)}
+ul.list.nodate li{grid-template-columns:minmax(0,1fr)}
+.y{font-family:var(--sans);font-size:12.5px;white-space:nowrap;color:var(--faint);padding-top:4px;font-variant-numeric:tabular-nums}
+ul.list a,.prose a,.lede a,.intro a,.errata a{color:var(--ink);text-decoration:none;background-image:linear-gradient(var(--accent),var(--accent));background-size:100% 1px;background-repeat:no-repeat;background-position:0 100%}
+ul.list a{background-size:0 1px;transition:background-size .25s}
+ul.list a:hover,ul.list .desc a,ul.list .meta a{background-size:100% 1px}
+ul.list a:focus-visible{background-size:100% 1px}
+.meta{display:block;font-family:var(--sans);font-size:13px;color:var(--soft);margin-top:5px}
+.meta a{color:var(--soft)}
+.desc{display:block;font-size:16px;color:var(--soft);margin-top:6px;line-height:1.5}
+.tag{display:inline-block;font-family:var(--sans);font-size:11px;letter-spacing:.04em;color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.me{font-weight:600}
+.more,.series a{font-family:var(--sans);font-size:13.5px;color:var(--accent);text-decoration:none}
+.more{margin-top:14px;display:inline-block}
+.more:hover,.series a:hover,.note a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.series{font-family:var(--sans);font-size:13.5px;color:var(--soft);margin:16px 0 0;line-height:1.55}
+.note{font-family:var(--sans);font-size:13px;color:var(--faint);margin:10px 0 0}
+.note a{color:var(--soft);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.note a:hover{color:var(--ink);text-decoration-color:currentColor}
+
+/* ---- Product pages (products/<name>/) ----
+   The app's own icon above its name, the store and source links as a quiet row, and
+   ordinary lists inside running text (steps, a policy's list of services). */
+.appicon{display:block;width:56px;height:56px;border-radius:12px;margin:0 0 20px}
+.actions{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:4px 24px}
+.actions .more{margin-top:0}
+.ttl a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.ttl a:hover{color:var(--ink);text-decoration-color:currentColor}
+.pagetitle + .note{margin:-6px 0 26px}
+.prose :is(ul,ol){margin:0 0 16px;padding-left:1.3em}
+.prose li{margin:0 0 8px;padding-left:.2em}
+.prose li::marker{color:var(--faint)}
+.prose > h3:first-child{margin-top:16px}
+
+/* Figure / portrait */
+.portrait{width:180px;aspect-ratio:4/5;border-radius:4px;background:var(--chip);display:flex;align-items:flex-end;justify-content:center;font-family:var(--sans);font-size:11px;color:var(--faint);padding:10px;margin:0 0 28px}
+
+/* Copyable bio blocks */
+.bio{border-top:1px solid var(--rule);padding:14px 0}
+.bio .meta{margin:0 0 6px}
+
+/* ---- Footer ----
+   © year, two links, the plain-text switch, and the date the page's text last changed.
+   On hover a link's underline goes wavy, in the link's own colour. */
+footer{margin-top:72px;font-family:var(--sans);font-size:13px;color:var(--faint);border-top:1px solid var(--rule);padding-top:18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{color:var(--faint);text-decoration-line:underline;text-decoration-style:wavy;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-skip-ink:none;transition:color .18s,text-decoration-color .18s}
+footer a:hover{color:var(--ink);text-decoration-color:currentColor}
+footer .upd{margin-left:auto}
+
+@media (max-width:760px){
+  .page{grid-template-columns:1fr;gap:28px;padding-block:36px 64px}
+  .rail{position:static;flex-direction:row;flex-wrap:wrap;gap:0 18px;align-items:center}
+  .rail a{align-self:auto}
+  .rail .nm{width:100%;margin:0 0 2px}
+  .rail a:not(.nm){display:inline-flex;align-items:center;min-height:40px}
+  .rail .mk{margin:0 7px 0 0;view-transition-name:none}
+  .rail .ext,.rail .theme{display:none}
+  ul.list li{grid-template-columns:minmax(0,1fr);gap:3px}
+  .y{padding-top:0}
+  footer .upd{margin-left:0;flex-basis:100%}
+  body{font-size:17px}
+}
+
+/* ---- About: portrait + path ---- */
+.photo{display:block;width:200px;height:200px;object-fit:cover;border-radius:50%;margin:4px 0 32px;filter:saturate(.92)}
+ol.path{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;position:relative}
+ol.path::before{content:"";position:absolute;top:5px;left:0;right:0;height:1px;background:var(--rule)}
+ol.path li{position:relative;padding-top:24px;min-width:0}
+ol.path li::before{content:"";position:absolute;top:1px;left:0;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1.5px solid var(--accent)}
+ol.path li:last-child::before{background:var(--accent)}
+ol.path .place{display:block;font-family:var(--sans);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);font-weight:600}
+ol.path .yrs{display:block;font-family:var(--sans);font-size:12.5px;color:var(--faint);font-variant-numeric:tabular-nums;margin-top:2px}
+ol.path h3{margin:14px 0 6px;font-size:21px}
+ol.path p{margin:0;font-size:15.5px;line-height:1.5;color:var(--soft)}
+ol.path + .more{margin-top:30px}
+ol.path p.carry{margin-top:12px;font-style:italic;color:var(--ink);font-size:16px}
+@media (max-width:760px){
+  ol.path{grid-template-columns:1fr;gap:26px;padding-left:22px}
+  ol.path::before{top:6px;bottom:6px;left:4px;right:auto;width:1px;height:auto}
+  ol.path li{padding-top:0}
+  ol.path li::before{left:-22px;top:6px}
+  .photo{width:160px;height:160px}
+}
+
+/* ---- CV embed ---- */
+.note + .cvframe{margin-top:18px}
+.cvframe{display:block;width:100%;height:80vh;min-height:520px;border:1px solid var(--rule);border-radius:4px;background:var(--chip)}
+
+/* ---- Tools: Color Glide ----
+   Hover over or tab into the Color Glide row, or arrive at tools.html#colorglide, and its one-line
+   description shades itself in a colour gradient, the thing the add-on does, here in the site’s own
+   ink and crimson. No motion, and its lowest-contrast point is the accent itself, which passes AA. */
+@supports (background-clip:text) or (-webkit-background-clip:text){
+  #colorglide:is(:hover,:focus-within,:target) .desc{background:var(--glide) 0 0/100% 3em repeat-y;background-size:100% 2lh;-webkit-background-clip:text;background-clip:text;color:transparent}
+}
+
+/* ---- 404: an erratum line, "for <this address> read <that one>" ---- */
+.errata{margin:26px 0 0;padding:13px 0 14px;border-block:1px solid var(--rule);font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+.errata[hidden]{display:none}
+.errata em{color:var(--soft)}
+.errata :is(#was,#is){display:inline-block;max-width:100%}  /* an address moves to the next line whole */
+.lede ~ .note{margin-top:28px}
+
+/* ---- Moving between pages ----
+   A short cross-fade, and the current-page dot slides to its new line in the rail. Browsers
+   without cross-document view transitions simply change pages. */
+@view-transition{navigation:auto}
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.2s;animation-timing-function:ease}
+::view-transition-group(mark){animation-duration:.26s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+
+/* ---- The record: plain text ----
+   The footer's "Plain text" link (#plain) shows the page as its own Markdown copy, the same words
+   as <slug>.md: # headings, every link written out, **Lu** in author lists. CSS only; "Formatted"
+   or Back returns. Each marker has empty alt text (content: "…" / ""), so a screen reader hears
+   the page exactly as it does in the formatted view. A second "Formatted" link sits under the record
+   line, so a long page needn't be scrolled to its footer to get back. */
+footer :is(.to-fmt,.to-md){display:none}
+:root:has(#plain:target){
+  & footer .to-plain{display:none}
+  & footer :is(.to-fmt,.to-md){display:inline}
+  & footer .upd{display:none}  /* the record line at the top carries the date */
+  & main{--gap:1.65em;font:14.5px/1.65 var(--mono);max-width:72ch;overflow-wrap:anywhere}
+  & main[data-record]::before{content:attr(data-record);display:block;color:var(--faint);margin:0 0 var(--gap)}
+  & main :not(footer,footer *){font:inherit;letter-spacing:0;text-transform:none;text-wrap:wrap;color:var(--ink)}
+  & main :is(h1,h2,h3,p,.ttl,ul,ol,a.more,img){margin:0 0 var(--gap);padding:0;max-width:none}
+  & main :is(h1,h2,h3)::before{color:var(--faint)}
+  & main h1::before{content:"# " / ""}
+  & main h2::before{content:"## " / ""}
+  & main h3::before{content:"### " / ""}
+  & main a:not(footer a){display:inline;background:none;text-decoration:none}
+  & main a:not(footer a):hover{text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px}
+  & main a.more{display:block;width:fit-content}
+  & main a:not(footer a)::before{content:"[" / "";color:var(--faint)}
+  & main a:not(footer a)::after{content:"]\2060(https://max-lu.com/" attr(href) ")" / "";color:var(--faint);word-break:break-all}
+  & main a:not(footer a):is([href^="http:"],[href^="https:"],[href^="mailto:"])::after{content:"]\2060(" attr(href) ")" / ""}
+  & main a:not(footer a)[href^="/"]::after{content:"]\2060(https://max-lu.com" attr(href) ")" / ""}
+  & main em::before,& main em::after{content:"*" / "";color:var(--faint)}
+  & main .me::before,& main .me::after{content:"**" / "";color:var(--faint)}
+  & main .tag{display:inline;border:0;border-radius:0;padding:0;margin:0;vertical-align:baseline;white-space:normal}
+  & main .tag::before{content:"(" / ""}
+  & main .tag::after{content:")" / ""}
+  & main ul.list > li{display:block;border:0;margin:0 0 var(--gap);padding:0 0 0 13ch;text-indent:-13ch}
+  & main ul.list.nodate > li{padding-left:2ch;text-indent:-2ch}
+  & main ul.list > li::before{content:"- " / "";color:var(--faint)}
+  & main .y{display:inline-block;width:11ch;padding:0;text-indent:0;vertical-align:top}
+  & main :is(.meta,.desc){display:block;margin:0;text-indent:0;color:var(--soft)}
+  & main ul:not(.list),& main ol:not(.path){list-style:none}
+  & main :is(ul:not(.list),ol:not(.path)) > li{margin:0;padding-left:3ch;text-indent:-3ch}
+  & main ul:not(.list) > li::before{content:"-  " / "";color:var(--faint);white-space:pre}
+  & main ol:not(.path) > li::before{content:counter(list-item) ". " / "";color:var(--faint)}
+  & main img.appicon{width:40px;height:40px}
+  & main ol.path{display:block}
+  & main ol.path::before,& main ol.path > li::before{display:none}
+  & main ol.path > li{margin:0 0 var(--gap);padding:0}
+  & main ol.path :is(.place,.yrs){display:inline}
+  & main ol.path .yrs::before{content:", " / ""}
+  & main ol.path p.carry::before,& main ol.path p.carry::after{content:"*" / "";color:var(--faint)}
+  & main img.photo{width:96px;height:96px}
+  & main .cvframe{display:none}
+  & main > p.fmt{display:block;margin-top:calc(.4em - var(--gap))}  /* the way back, under the record line */
+  & main .fmt a{color:var(--faint);text-decoration:underline 1px;text-underline-offset:3px}
+  & main .fmt a:hover{color:var(--ink);text-decoration-color:currentColor}
+  & main .fmt a::before,& main .fmt a::after{content:none}
+}
+@media (max-width:760px){
+  :root:has(#plain:target) main{font-size:13.5px}
+  :root:has(#plain:target) main ul.list > li{padding-left:2ch;text-indent:-2ch}
+  :root:has(#plain:target) main .y{width:auto;margin-right:1ch}
+}
+
+/* ---- The record: print ----
+   Print or save as PDF: the rail and controls drop away, the page opens with the same line as its
+   .md copy (name, address, date), and every link prints its address. Colours are forced light,
+   so a page printed from dark mode is not grey on white. */
+@media print{
+  :root,:root[data-theme]{--paper:#fff!important;--ink:#000!important;--soft:#3d3c39!important;--faint:#5a5955!important;--rule:#cfcec8!important;--accent:#8a2432!important;--chip:#f0efea!important;color-scheme:light}
+  @page{margin:18mm 18mm 20mm}
+  body{font-size:11pt;background:#fff;color:#000}
+  .rail,footer,.theme,.cvframe,.errata,.fmt,body::before{display:none!important}
+  .page{display:block;padding:0;max-width:none}
+  main{max-width:none}
+  main[data-record]::before{content:attr(data-record);display:block;font:8.5pt/1.4 var(--sans);color:var(--faint);padding-bottom:7pt;border-bottom:.5pt solid var(--rule);margin-bottom:22pt}
+  :root:has(#plain:target) main[data-record]::before{font:inherit;border:0;padding:0;margin-bottom:var(--gap)}
+  h2{margin-top:22px}
+  h2,h3{break-after:avoid}
+  ul.list li{padding:6px 0;break-inside:avoid}
+  a{background:none!important;color:#000}
+  :root:not(:has(#plain:target)) main a::after{content:" max-lu.com/" attr(href);font:400 8pt/1.35 var(--sans);color:var(--faint);overflow-wrap:anywhere;letter-spacing:0;text-transform:none}
+  :root:not(:has(#plain:target)) main a:is([href^="http:"],[href^="https:"])::after{content:" " attr(href)}
+  :root:not(:has(#plain:target)) main a:is([href^="mailto:"],[href^="#"],[href^="/"])::after{content:none}
+}
+
+/* ---- Preferences ---- */
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  @view-transition{navigation:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+@media (forced-colors:active){
+  .rail .mk{forced-color-adjust:none;background:CanvasText}
+  #colorglide .desc{background:none!important;color:CanvasText!important}
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- max-lu.com, page not found. Built 6 December 2026 by build.py from content/404.html.
+     It is served at any address that has no page, so its links start with /. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found · Max Lu</title>
+<meta name="description" content="There is no page at this address on max-lu.com.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<div class="page" id="plain">
+  <nav class="rail" aria-label="Site">
+    <a class="nm" href="/">Max <span class="mid" aria-hidden="true"></span>Lu</a>
+    <a href="/research.html">Research</a>
+    <a href="/publications.html">Publications</a>
+    <a href="/teaching.html">Teaching</a>
+    <a href="/conversations.html">Conversations</a>
+    <a href="/experience.html">Experience</a>
+    <a href="/tools.html">Tools</a>
+    <a href="/about.html">About</a>
+    <a href="/cv.html">CV</a>
+    <div class="ext"><a href="https://scholar.google.com/citations?user=5JCRPDkAAAAJ">Google Scholar</a><a href="https://github.com/maxlvhao">GitHub</a><a href="https://www.linkedin.com/in/maxhaolu/">LinkedIn</a></div>
+    <button class="theme" id="themebtn" type="button">Dark mode</button>
+  </nav>
+  <main>
+    <!-- page text: content/404.html -->
+    <h1 class="pagetitle">Page not found</h1>
+    <p class="lede">There’s no page at this address. The link may be out of date, or the address may have a typo.</p>
+    <p class="errata" id="errata" hidden><em>for</em> <span id="was"></span> <em>read</em> <a id="is" href="/">max-lu.com</a></p>
+    <p class="note">The main pages are in the menu. If a link on another site sent you here, please tell me at <a href="mailto:maxlvhao@gmail.com">maxlvhao@gmail.com</a>.</p>
+    <!-- end of page text -->
+    <footer><span>© 2026 Max Lu</span><a href="/ai-use.html">How I use AI</a><a href="/about.html#contact">Contact</a></footer>
+  </main>
+</div>
+<script>(function(){var b=document.getElementById("themebtn");if(!b)return;var d=document.documentElement,P={light:"#fbfbf9",dark:"#161615"};function cur(){var t=d.getAttribute("data-theme");if(t)return t;return matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}function sync(){var c=cur();b.textContent=c==="dark"?"Light mode":"Dark mode";if(d.getAttribute("data-theme"))document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=P[c]})}function load(){try{var s=localStorage.getItem("theme");if(s)d.setAttribute("data-theme",s)}catch(e){}sync()}load();addEventListener("pageshow",function(e){if(e.persisted)load()});b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";function go(){d.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}sync()}if(document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.startViewTransition(go);else go()})})();</script>
+<script>(function(){var P={"index": "Home", "research": "Research", "publications": "Publications", "teaching": "Teaching", "conversations": "Conversations", "experience": "Experience", "tools": "Tools", "about": "About", "cv": "CV", "ai-use": "How I use AI"},A={"pubs": "publications", "papers": "publications", "publication": "publications", "writing": "publications", "resume": "cv", "vita": "cv", "use-of-ai": "ai-use", "ai": "ai-use", "aiuse": "ai-use", "ai-statement": "ai-use", "qualanalyzer": "products/qualanalyzer/index", "qual-analyzer": "products/qualanalyzer/index", "coursepolicy": "tools#coursepolicy", "course-policy": "tools#coursepolicy", "colorglide": "tools#colorglide", "color-glide": "tools#colorglide", "gradient-text-reader": "tools#colorglide", "talks": "conversations", "events": "conversations", "hlmi": "conversations#hlmi", "dau": "conversations#dau", "courses": "teaching", "course": "teaching", "bio": "about", "contact": "about#contact", "home": "index"},B="/";var box=document.getElementById("errata");if(!box)return;
+function dist(a,b){var d=[],i,j;for(i=0;i<=a.length;i++)d[i]=[i];for(j=0;j<=b.length;j++)d[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]}
+var path=location.pathname;try{path=decodeURIComponent(path)}catch(e){}
+var segs=path.toLowerCase().split("/").filter(Boolean).map(function(s){return s.replace(/\.(html?|php|aspx?|md|pdf)$/,"").replace(/[\s_]+/g,"-")});
+if(!segs.length||segs[segs.length-1]==="404")return;
+if(segs.some(function(s){return /^(privacy|terms|tos|policy|legal)(-|policy$|$)/.test(s)}))return;
+var pick=null;for(var k=segs.length-1;k>=0&&!pick;k--){var s=segs[k],best=null,bd=99;if(A[s]){pick=A[s];break}
+for(var x in P){var v=dist(s,x);if(v<bd){bd=v;best=x}}
+if(best&&bd<=(s.length<=5?1:s.length<=9?2:3))pick=best;else if(s.length>=3){var pre=Object.keys(P).filter(function(x){return x.indexOf(s)===0});if(pre.length===1)pick=pre[0]}}
+if(!pick)return;var p=pick.split("#"),slug=p[0]==="index"?"":p[0],hash=p[1]?"#"+p[1]:"";
+var was="max-lu.com"+path;if(was.length>64)was=was.slice(0,63)+"…";
+var a=document.getElementById("is");a.href=(slug?B+slug+".html":(B||"index.html"))+hash;a.textContent="max-lu.com/"+slug.replace(/(^|\/)index$/,"$1")+hash;
+document.getElementById("was").textContent=was;box.hidden=false})();</script>
+</body>
+</html>
