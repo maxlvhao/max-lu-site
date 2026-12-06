@@ -24,7 +24,7 @@ Every page is also a plain record of itself. The build writes a Markdown copy be
 1. Edit a file in `src/content/` (or `src/assets/site.css`). Never edit the built files at the root by hand; the next build overwrites them.
 2. Build from the repo root: `python3 src/build.py`
 3. Look at it: `python3 -m http.server 4321`, then open http://localhost:4321
-4. Commit the source and the built files together, and push to `main`. Cloudflare Pages deploys within a minute or two.
+4. Commit the source and the built files together, and push to `main`. The GitHub Action in `.github/workflows/deploy.yml` uploads the site to Cloudflare Pages within a minute or two.
 
 “Last updated” on each page is the date of the last commit that touched its content file, so commit a page’s content before building if you want the new date to show.
 
@@ -36,6 +36,6 @@ node src/tools/check_twin.js . http://localhost:4321   # each page's plain view 
 
 ## Hosting
 
-Cloudflare Pages, connected to this repo, serving the repo root with no build step. Pushes to `main` go to max-lu.com. The `src/` folder is reachable on the web like any other file in the repo (the repo is public anyway); `_headers` tells search engines not to index it.
+Cloudflare Pages project `max-lu-site`, serving the built files at the repo root with no build step. It is a Direct Upload project, not connected to this repo through Cloudflare's Git integration, so Cloudflare never sees a push on its own. The workflow `.github/workflows/deploy.yml` runs `wrangler pages deploy` on every push to `main`, using the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. To deploy by hand instead: `npx wrangler pages deploy . --project-name=max-lu-site --branch=main`. The `src/` folder is reachable on the web like any other file in the repo (the repo is public anyway); `_headers` tells search engines not to index it.
 
 The QualAnalyzer addresses must not move: the Chrome Web Store listing and Google’s OAuth review use `/products/qualanalyzer/` and `/products/qualanalyzer/privacy`.
