@@ -1,5 +1,0 @@
-# Cloudflare Pages settings for max-lu.com. The site is served from dist/, which build.py writes.
-# Cloudflare runs no build step: run "python3 build.py" and commit dist/ with your changes.
-name = "max-lu-site"
-pages_build_output_dir = "./dist"
-compatibility_date = "2025-06-01"

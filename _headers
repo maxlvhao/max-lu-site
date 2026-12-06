@@ -1,5 +1,9 @@
 /llms.txt
   Content-Type: text/plain; charset=utf-8
+/src/*
+  X-Robots-Tag: noindex
+/README.md
+  X-Robots-Tag: noindex
 /about.md
   Content-Type: text/plain; charset=utf-8
   Link: <https://max-lu.com/about>; rel="canonical"

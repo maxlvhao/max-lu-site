@@ -16,10 +16,10 @@ Pages can sit in folders: content/products/qualanalyzer/privacy.html is served a
 /products/qualanalyzer/privacy. A folder page's metadata can say which menu item it belongs to
 (nav: tools). Files in static/ are copied as they are (the QualAnalyzer icons, for example).
 
-Usage:
-  python3 build.py            -> dist/    (the real site)
-  python3 build.py --preview  -> preview/ (index.html has no <html>/<head> skeleton, for a
-                                  claude.ai Artifact; links stay relative everywhere)
+Usage (from the repo root):
+  python3 src/build.py            -> the repo root (the real site; Cloudflare Pages serves the root)
+  python3 src/build.py --preview  -> preview/ (index.html has no <html>/<head> skeleton, for a
+                                      claude.ai Artifact; links stay relative everywhere)
 
 Dates: "Last updated" is the last commit that touched content/<slug>.html, or the build date
 if the file has uncommitted edits or there is no git history. The build date is today in
@@ -471,7 +471,9 @@ def llms_txt():
 def headers():
     """Cloudflare Pages: show the .md copies and llms.txt as UTF-8 text in the browser, and
     tell search engines that each page, not its copy, is the original."""
-    rules = ["/llms.txt\n  Content-Type: text/plain; charset=utf-8"]
+    rules = ["/llms.txt\n  Content-Type: text/plain; charset=utf-8",
+             "/src/*\n  X-Robots-Tag: noindex",  # the source sits beside the site; keep it out of search
+             "/README.md\n  X-Robots-Tag: noindex"]
     rules += [f"/{s}.md\n  Content-Type: text/plain; charset=utf-8\n  Link: <{url(s)}>; rel=\"canonical\"" for s in slugs()]
     return "\n".join(rules) + "\n"
 
@@ -484,7 +486,7 @@ def sitemap():
 
 def main():
     preview = "--preview" in sys.argv
-    out = ROOT / ("preview" if preview else "dist")
+    out = ROOT.parent / "preview" if preview else ROOT.parent  # the built site sits at the repo root
     (out / "assets").mkdir(parents=True, exist_ok=True)
     for f in (ROOT / "assets").iterdir():
         if f.is_file():

@@ -1,5 +1,5 @@
 // Checks that each page's plain-text view shows exactly the words of its .md copy.
-// Usage: node tools/check_twin.js [dist] [http://localhost:8787]   (a local server for dist)
+// Usage: node src/tools/check_twin.js [site dir, default: repo root] [http://localhost:4321]   (a local server for it)
 // For every <slug>.html with a <slug>.md beside it, it opens <slug>.html#plain, reads the
 // text the reader sees in <main> (including the #, [ ](url) and ** markers drawn by CSS),
 // and compares it with the .md file, ignoring line breaks and runs of spaces.
@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 
 (async () => {
-  const dir = path.resolve(process.argv[2] || path.join(__dirname, '..', 'dist'));
+  const dir = path.resolve(process.argv[2] || path.join(__dirname, '..', '..'));
   const BASE = (process.argv[3] || '').replace(/\/$/, '');
   const pages = fs.readdirSync(dir, { recursive: true }).filter(f => f.endsWith('.md') && !f.includes('static')).map(f => f.replace(/\.md$/, ''))
     .filter(f => fs.existsSync(path.join(dir, f + '.html')));
